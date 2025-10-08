@@ -1,0 +1,11 @@
+# LinkedIn Comments Template
+# 
+# Instructions:
+# 1. Copy comments from the LinkedIn post that mention Substacks
+# 2. Paste one comment per line below (remove this header)
+# 3. Run: python3 extract_substacks.py --input linkedin_comments.txt
+#
+# Example format (DELETE THESE EXAMPLES and replace with actual comments):
+# Check out my data newsletter at https://username.substack.com
+# I write about analytics at https://another-user.substack.com/
+# My Substack is at https://mysubstack.substack.com - would love your thoughts!
