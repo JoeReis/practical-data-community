@@ -18,6 +18,9 @@ The output CSV file containing Substack information with the following fields:
 ### extract_substacks.py
 Python script designed to help extract and parse Substack information from LinkedIn comments.
 
+### linkedin_comments_template.txt
+Template file showing the expected format for manual comment collection. Users can copy comments from LinkedIn and paste them into this file, then run the extraction script.
+
 ## Process & Limitations
 
 ### Automated Scraping Challenges
@@ -38,16 +41,18 @@ To complete this task, someone with LinkedIn access needs to:
 1. **Login to LinkedIn** in their browser
 2. **Navigate** to the post URL above
 3. **Scroll through all comments** to ensure they're all loaded (LinkedIn lazy-loads comments)
-4. **Identify Substack mentions** in top-level comments
-   - Look for URLs like `https://username.substack.com`
-   - Look for text mentions like "my Substack" with usernames
-   - Skip replies unless they contain new Substack references
-5. **For each Substack found**, collect:
-   - The Substack title (visit the URL to get the actual title)
-   - The handle/username (from the URL: `username.substack.com`)
-   - The full URL
-   - Any additional context from the comment
-6. **Update substacks.csv** with the collected data
+4. **Copy comments to template file**:
+   - Use `linkedin_comments_template.txt` as a starting point
+   - Paste one comment per line
+   - Only include comments that mention Substacks
+5. **Run the extraction script**:
+   ```bash
+   python3 extract_substacks.py --input linkedin_comments_template.txt
+   ```
+6. **Review the output** in `substacks.csv`:
+   - Visit each Substack URL to verify and update the title
+   - Check that handles are correct
+   - Fill in any "TBD" entries
 7. **Mark unclear entries** as "TBD" and include the comment text in Notes
 
 ## Alternative Approaches
