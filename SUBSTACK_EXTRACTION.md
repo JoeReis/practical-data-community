@@ -54,20 +54,34 @@ To complete this task, someone with LinkedIn access needs to:
 
 If you have LinkedIn API access or authentication capabilities:
 
-1. **Use the Python script** with Selenium/Playwright:
-   ```python
-   # Install: pip install selenium beautifulsoup4
-   # Manually login, then run the scraping logic
+1. **Use the Python script with input file**:
+   ```bash
+   # Save comments to a text file (one comment per line)
+   python3 extract_substacks.py --input linkedin_comments.txt
+   
+   # Optionally attempt to fetch titles from Substack URLs
+   python3 extract_substacks.py --input linkedin_comments.txt --fetch-titles
    ```
 
-2. **Browser Extension**: Use a browser extension to export comments as JSON/text
+2. **Edit the script directly**: Add comment text to the `sample_comments` array in `extract_substacks.py`
 
-3. **Manual Copy-Paste**: Copy all comments to a text file and run the regex patterns from the script
+3. **Browser Extension**: Use a browser extension to export comments as JSON/text
+
+4. **Manual Copy-Paste**: Copy all comments to a text file and run the script with --input flag
 
 ## Tools Used
 - **Python 3**: For text parsing and CSV generation
 - **Regular Expressions**: For extracting Substack URLs from text
 - **CSV Module**: For structured data output
+- **urllib**: For optional title fetching from Substack URLs
+
+## Script Features
+- Extracts Substack URLs using regex pattern matching
+- Parses handles/usernames from URLs
+- Can read comments from a text file (--input flag)
+- Optional automatic title fetching from Substack pages (--fetch-titles flag)
+- Outputs to CSV with proper formatting
+- Handles errors gracefully with TBD markers
 
 ## Next Steps
 1. Someone with LinkedIn access needs to manually collect the data
